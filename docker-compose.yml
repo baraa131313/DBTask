@@ -1,0 +1,29 @@
+
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: bench_postgres
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: bench123
+      POSTGRES_DB: service_reports
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  serenedb:
+    image: serenedb/serenedb
+    container_name: bench_serenedb
+    ports:
+      - "7890:7890"
+    volumes:
+      - serene_data:/var/lib/serenedb
+
+volumes:
+  pg_data:
+  serene_data:
+
+
